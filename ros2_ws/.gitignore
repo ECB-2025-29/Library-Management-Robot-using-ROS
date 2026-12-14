@@ -1,8 +1,7 @@
-<CodeBlock language="gitignore" editable>
+
 build/
 install/
 log/
 *.pyc
 __pycache__/
 .vscode/
-</CodeBlock>
