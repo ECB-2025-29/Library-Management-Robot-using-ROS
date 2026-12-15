@@ -1,0 +1,31 @@
+﻿Serial No.,Book Name,Author,Subject,Shelf Number (S),Row Number (R)
+1,Grob's Basic Electronics,Mitchel E. Schultz,Basic Electronics,S6,R2
+2,Basic Electronics and Linear Circuits,"N. N. Bhargava, D. C. Kulshreshtha, S. C. Gupta",Basic Electronics / Linear Circuits,S7,R1
+3,Engineering Graphics,P. I. Varghese,Engineering Drawing,S2,R5
+4,Engineering Drawing,N. D. Bhatt,Engineering Drawing,S2,R3
+5,Advanced Engineering Mathematics,Erwin Kreyszig,Engineering Mathematics,S1,R5
+6,Calculus,"Howard Anton, Irl Bivens, Stephen Davis",Mathematics (Calculus),S4,R1
+7,Engineering Chemistry,Juhaina Ahad,Chemistry (Applied / Engineering Chemistry),S2,R4
+8,"A Textbook of Electrical Technology, Vol. I: Basic Electrical Engineering","B. L. Theraja, A. K. Theraja",Electrical Engineering,S7,R1
+9,Basic Electrical Engineering,D. C. Kulshreshtha,Electrical Engineering,S4,R1
+10,Introduction to Electrodynamics,David J. Griffiths,Physics (Electromagnetism),S9,R4
+11,Engineering Physics,"H. K. Malik, A. K. Singh",Physics,S1,R5
+12,Solid State Electronic Devices,"Ben G. Streetman, Sanjay Kumar Banerjee",Semiconductor Device Physics,S2,R2
+13,Semiconductor Physics and Devices,Donald A. Neamen,Semiconductor Device Physics,S1,R5
+14,Written English: A Guide for Electrical and Electronic Students and Engineers,Steve Hart,English / Technical Communication,S7,R1
+15,Programming in ANSI C,E. Balagurusamy,Computer Programming (C),S4,R1
+16,Let Us C,Yashavant Kanetkar,Computer Programming (C),S9,R2
+17,Engineering Mechanics,Irving H. Shames,Engineering Mechanics (Statics),S5,R4
+18,Engineering Mechanics: Dynamics,R. C. Hibbeler,Engineering Mechanics (Dynamics),S3,R5
+19,Principles of Management,"P. C. Tripathi, P. N. Reddy",Management,S2,R5
+20,Higher Engineering Mathematics,B. S. Grewal,Engineering Mathematics,S5,R5
+21,"Java: The Complete Reference (13th Edition, 2024)","Herbert Schildt, Dr. Danny Coward",Computer Programming (Java / OOP),S3,R1
+22,Network Analysis and Synthesis,Ravish R. Singh,Circuit / Network Theory,S4,R3
+23,Electronic Devices and Circuit Theory,"Robert L. Boylestad, Louis Nashelsky",Analog Electronics,S2,R5
+24,Fundamentals of Applied Probability and Random Processes,Oliver C. Ibe,Probability and Random Processes,S2,R5
+25,Linear Integrated Circuits,"D. Roy Choudhury, Shail B. Jain",Linear ICs / Op-Amps,S1,R5
+26,Op-Amps and Linear Integrated Circuits,Ramakant A. Gayakwad,Linear ICs / Op-Amps,S4,R4
+27,Fundamentals of Python,Kenneth A. Lambert,Computer Programming (Python),S9,R4
+28,Environmental Chemistry,Anil Kumar De,Environmental Science,S6,R4
+29,Environmental Studies,R. Rajagopalan,Environmental Science,S8,R3
+30,Signals and Systems,A. Anand Kumar,Signals and Systems,S5,R2
