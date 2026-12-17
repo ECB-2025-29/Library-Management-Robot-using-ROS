@@ -1,0 +1,8 @@
+# Request: the book the user is looking for
+string title
+string author
+---
+# Response
+bool found
+string shelf
+string message
