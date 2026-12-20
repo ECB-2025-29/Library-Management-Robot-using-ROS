@@ -22,9 +22,8 @@ setup(
     license='Apache-2.0',
     extras_require={'test': ['pytest']},
     entry_points={
-        'console_scripts': [
-            # Teammates add one line each, e.g.
-            # 'db_node = library_db_ros.db_node:main',
-        ],
-    },
+    'console_scripts': [
+        'find_book_service = library_db_ros.find_book_service:main',
+    ],
+},
 )
