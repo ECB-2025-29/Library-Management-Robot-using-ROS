@@ -1,11 +1,17 @@
 
 
+
 import os
 
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess, TimerAction
+from launch.actions import (
+    ExecuteProcess,
+    TimerAction,
+    RegisterEventHandler,
+)
+from launch.event_handlers import OnProcessExit
 from launch_ros.actions import Node
 from launch.substitutions import Command
 
@@ -21,18 +27,25 @@ def generate_launch_description():
         'library_robot_description'
     )
 
-    # Gazebo world
+    # Existing Gazebo world
     world_file = os.path.join(
         nav_share,
         'worlds',
         'library_world.sdf'
     )
 
-    # Robot Xacro file
+    # Robot description
     robot_xacro = os.path.join(
         description_share,
         'urdf',
         'library_robot.urdf.xacro'
+    )
+
+    # Controller configuration
+    controllers_file = os.path.join(
+        description_share,
+        'config',
+        'controllers.yaml'
     )
 
     robot_description = Command([
@@ -40,7 +53,7 @@ def generate_launch_description():
     '"',
     robot_xacro,
     '"'
-])
+    ])
 
     # Start Gazebo
     gazebo = ExecuteProcess(
@@ -80,13 +93,104 @@ def generate_launch_description():
         output='screen'
     )
 
+    # Load Joint State Broadcaster
+    joint_state_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=[
+            'joint_state_broadcaster',
+            '--controller-manager',
+            '/controller_manager',
+            '--param-file',
+            controllers_file
+        ],
+        output='screen'
+    )
+
+    # Load Differential Drive Controller
+    diff_drive_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=[
+            'diff_drive_controller',
+            '--controller-manager',
+            '/controller_manager',
+            '--param-file',
+            controllers_file
+        ],
+        output='screen'
+    )
+
+    
+    # Start keyboard teleoperation in a separate terminal
+    workspace_dir = os.path.abspath(
+    os.path.join(nav_share, '..', '..', '..', '..')
+    )
+
+    
+    # Start keyboard teleoperation in a separate xterm
+    workspace_dir = os.path.abspath(
+        os.path.join(nav_share, '..', '..', '..', '..')
+    )
+
+    teleop_keyboard = ExecuteProcess(
+        cmd=[
+            'xterm',
+            '-e',
+            'bash',
+            '-lc',
+            'source /opt/ros/lyrical/setup.bash && '
+            'source install/setup.bash && '
+            'ros2 run teleop_twist_keyboard teleop_twist_keyboard '
+            '--ros-args '
+            '-p stamped:=true '
+            '-p frame_id:=base_link '
+            '-r cmd_vel:=/diff_drive_controller/cmd_vel; '
+            'echo "Teleoperation exited. Press Enter to close."; '
+            'read'
+        ],
+        cwd=workspace_dir,
+        output='screen'
+    )
+
+
+
+    # Load controllers only after robot spawning completes
+    load_joint_state = RegisterEventHandler(
+        OnProcessExit(
+            target_action=spawn_robot,
+            on_exit=[joint_state_spawner]
+        )
+    )
+
+    # Load differential drive after joint state broadcaster
+    load_diff_drive = RegisterEventHandler(
+        OnProcessExit(
+            target_action=joint_state_spawner,
+            on_exit=[diff_drive_spawner]
+        )
+    )
+
+        # Start teleoperation after controller spawner exits
+    start_teleop = RegisterEventHandler(
+        OnProcessExit(
+            target_action=diff_drive_spawner,
+            on_exit=[teleop_keyboard]
+        )
+    )
+
     return LaunchDescription([
         gazebo,
         robot_state_publisher,
 
-        # Allow Gazebo server to initialize
+        # Allow Gazebo to initialize before spawning
         TimerAction(
             period=5.0,
             actions=[spawn_robot]
-        )
+        ),
+
+        load_joint_state,
+        load_diff_drive,
+        start_teleop
     ])
+
