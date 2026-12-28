@@ -25,8 +25,8 @@ endif()
 install(
   DIRECTORY
     urdf
-    meshes
     launch
+    rviz
   DESTINATION share/${PROJECT_NAME}
 )
 ament_package()
