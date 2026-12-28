@@ -38,4 +38,17 @@ install(
     DESTINATION lib/${PROJECT_NAME}
 )
 
+#Launching worlds
+install(
+  DIRECTORY
+    urdf
+    meshes
+    launch
+    config
+    worlds
+    rviz
+    scripts
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_package()
