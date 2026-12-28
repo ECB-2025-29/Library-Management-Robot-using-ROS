@@ -6,13 +6,16 @@ import time
 import rclpy
 from geometry_msgs.msg import TwistStamped
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 
 
 class VelocitySequence(Node):
     def __init__(self):
         super().__init__(
             "library_robot_velocity_test",
-            parameters=[{"use_sim_time": True}],
+            parameter_overrides=[
+                Parameter("use_sim_time", value=True)
+            ],
         )
         self.publisher = self.create_publisher(
             TwistStamped,

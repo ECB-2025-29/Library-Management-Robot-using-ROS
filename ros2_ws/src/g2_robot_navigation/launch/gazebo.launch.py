@@ -103,6 +103,8 @@ def generate_launch_description():
             "/controller_manager",
             "--controller-manager-timeout",
             "60",
+            "--param-file",
+            controllers_file,
         ],
         output="screen",
     )
