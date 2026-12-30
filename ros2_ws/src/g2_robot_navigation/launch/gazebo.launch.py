@@ -7,7 +7,7 @@ from launch.actions import ExecuteProcess, RegisterEventHandler, TimerAction
 from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable
 from launch_ros.actions import Node
-
+from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     nav_share = get_package_share_directory("g2_robot_navigation")
@@ -23,17 +23,17 @@ def generate_launch_description():
         description_share, "config", "controllers.yaml"
     )
 
-    robot_description = Command(
-        [
-            FindExecutable(name="xacro"),
-            " ",
-            robot_xacro,
-            " ",
-            "controllers_file:=",
-            controllers_file,
-        ]
-    )
-
+    robot_description = ParameterValue(
+    Command([
+        FindExecutable(name="xacro"),
+        ' "',
+        robot_xacro,
+        '" controllers_file:="',
+        controllers_file,
+        '"',
+    ]),
+    value_type=str,
+)
     gazebo = ExecuteProcess(
         cmd=["gz", "sim", "-r", world_file],
         output="screen",
